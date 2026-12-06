@@ -2,7 +2,7 @@
 
 from datetime import datetime, timedelta
 
-from app.domain import Event
+from app.core.domain import Event
 
 
 def test_reading_updates_state(rig):
@@ -104,7 +104,7 @@ def test_boiler_error_requires_reset(rig):
 
 def test_boiler_command_is_rejected_while_error(rig):
     """При ошибке котла команды отклоняются до сброса."""
-    from app.domain import Command
+    from app.core.domain import Command
 
     rig.solver.accept_event(Event(device_id="boiler", kind="error", code="E10"))
     result = rig.solver.execute(Command(device_id="boiler", operation="turn_on"))
@@ -115,7 +115,7 @@ def test_boiler_command_is_rejected_while_error(rig):
 
 def test_boiler_reset_error_command(rig):
     """Сброс ошибки выполняется и снимает признак ошибки."""
-    from app.domain import Command
+    from app.core.domain import Command
 
     rig.solver.accept_event(Event(device_id="boiler", kind="error", code="E10"))
     result = rig.solver.execute(Command(device_id="boiler", operation="reset_error"))
@@ -126,7 +126,7 @@ def test_boiler_reset_error_command(rig):
 
 def test_boiler_reset_without_error_is_not_required(rig):
     """Сброс ошибки без ошибки не требуется."""
-    from app.domain import Command
+    from app.core.domain import Command
 
     result = rig.solver.execute(Command(device_id="boiler", operation="reset_error"))
 

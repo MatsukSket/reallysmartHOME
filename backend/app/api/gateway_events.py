@@ -1,16 +1,13 @@
 import os
 import secrets
 import time
-from pathlib import Path
 from typing import Literal
-from fastapi import Depends, Header, HTTPException
-from fastapi.staticfiles import StaticFiles
+from fastapi import Header, HTTPException
 from pydantic import BaseModel, Field
-from .catalog import install_catalog, retire_device
-from .domain import Command
-from .bus import CATALOG_CHANGED
-from .home.gateway import IDS, discovered_device, normalize
-from .chat.service import install_chat
+from .catalog import retire_device
+from ..core.domain import Command
+from ..core.bus import CATALOG_CHANGED
+from ..home.gateway import IDS, discovered_device, normalize
 
 class Wire(BaseModel):
     event_id:str=Field(min_length=1,max_length=200)
@@ -21,12 +18,8 @@ class Wire(BaseModel):
     source:Literal["godot"]
     payload:dict
 
-def install(app,current_session):
-    from .api import describe
-    install_catalog(app, current_session)
-    solver=app.state.solver
-    provider=os.getenv("ASSISTANT","demo")
-    if provider not in ("demo","ollama"): raise ValueError("ASSISTANT")
+def install_gateway_events(app):
+    solver = app.state.solver
 
     @app.post("/api/gateway/events")
     def event(wire:Wire,x_gateway_token:str=Header(default="")):
@@ -72,6 +65,3 @@ def install(app,current_session):
                 for valve in valves:
                     solver.execute(Command(valve, "close_water", actor="защита от протечки"), wait=False)
         return {"accepted":accepted,"event_id":wire.event_id}
-
-    install_chat(app, current_session, provider, describe)
-    app.mount("/",StaticFiles(directory=os.getenv('FRONTEND_DIR',Path(__file__).resolve().parents[2]/'frontend'/'public'),html=True),name="web")

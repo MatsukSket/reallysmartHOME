@@ -20,19 +20,24 @@
 
 import asyncio
 import json
+import os
 from contextlib import asynccontextmanager
 from datetime import datetime, time
+from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query
 from fastapi.responses import StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from .auth import AuthError, AuthService, ROLE_ADMIN, ROLE_RESIDENT
-from .background import BackgroundWorker
-from .bootstrap import attach_live_updates, build_solver, make_auth
-from .domain import Command
-from .hub import ClientHub
+from ..auth import AuthError, AuthService, ROLE_ADMIN, ROLE_RESIDENT
+from ..solver.background import BackgroundWorker
+from ..bootstrap import attach_live_updates, build_solver, make_auth
+from ..core.domain import Command
+from ..core.hub import ClientHub
+from ..core.paths import PROJECT_ROOT
+from ..chat.service import install_chat
 
 
 @asynccontextmanager
@@ -431,7 +436,7 @@ def create_app(
         """
         if hasattr(get_solver().model, 'dispatch'):
             raise HTTPException(403, 'Используйте служебный маршрут шлюза')
-        from .domain import Event
+        from ..core.domain import Event
 
         accepted = get_solver().accept_event(
             Event(
@@ -634,8 +639,17 @@ def create_app(
         schedules = solver.run_schedules()
         return {"events": accepted, "schedules": schedules}
 
-    from .integration import install
-    install(app,current_session)
+    from .catalog import install_catalog
+    from .gateway_events import install_gateway_events
+
+    provider = os.getenv("ASSISTANT", "demo")
+    if provider not in ("demo", "ollama"):
+        raise ValueError("ASSISTANT должен быть demo или ollama")
+    install_catalog(app, current_session)
+    install_gateway_events(app)
+    install_chat(app, current_session, provider, describe)
+    frontend = Path(os.getenv("FRONTEND_DIR", PROJECT_ROOT / "frontend"))
+    app.mount("/", StaticFiles(directory=frontend, html=True), name="web")
     return app
 
 

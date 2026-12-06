@@ -2,9 +2,9 @@
 
 from datetime import datetime
 
-from app.domain import Command, Event
-from app.hub import ClientHub
-from app.journal import Journal
+from app.core.domain import Command, Event
+from app.core.hub import ClientHub
+from app.solver.journal import Journal
 
 
 def test_command_is_written_to_journal(rig):

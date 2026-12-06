@@ -9,8 +9,8 @@ from datetime import datetime, time
 
 import pytest
 
-from app.config import SCHEDULE_LEAD_S
-from app.domain import Command
+from app.core.config import SCHEDULE_LEAD_S
+from app.core.domain import Command
 from app.solver.automation import ScheduleError
 
 
@@ -142,7 +142,7 @@ def test_overlapping_target_schedules_are_rejected(rig):
 def test_target_without_base_value_turns_off_after_schedule(rig):
     """Если обычной цели нет, после расписания устройство выключается."""
     rig.storage.save_target(
-        __import__("app.domain", fromlist=["Target"]).Target(
+        __import__("app.core.domain", fromlist=["Target"]).Target(
             room_id="bedroom",
             parameter="temperature",
             value=22.0,

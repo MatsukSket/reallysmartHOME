@@ -29,7 +29,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 from typing import Dict, List, Optional, Tuple
 
-from .config import ACCESS_TTL_S, ADMIN_MODE_TTL_S, INVITE_TTL_S, REFRESH_TTL_S
+from .core.config import ACCESS_TTL_S, ADMIN_MODE_TTL_S, INVITE_TTL_S, REFRESH_TTL_S
 
 ROLE_RESIDENT = "resident"
 ROLE_ADMIN = "admin"

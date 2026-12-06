@@ -6,9 +6,10 @@ from contextlib import closing
 from dataclasses import fields, is_dataclass
 from datetime import datetime, time
 from pathlib import Path
-from .. import domain
+from ..core import domain
+from ..core.paths import RUNTIME_DIR
 from ..auth import User, Invite, DeviceSession, hash_code
-from ..journal import Journal
+from ..solver.journal import Journal
 
 def encode(obj):
     if isinstance(obj, datetime): return {"$datetime":obj.isoformat()}
@@ -77,7 +78,7 @@ class Audit(Journal):
         return row
 
 def attach(s,settings):
-    db=Store(settings.get("HOME_DB",Path(__file__).resolve().parents[3]/"runtime"/"home.sqlite3"))
+    db=Store(settings.get("HOME_DB",RUNTIME_DIR / "home.sqlite3"))
     s.database=db
     st=s.storage
     s.journal=Audit(db)

@@ -6,10 +6,11 @@ import uuid
 from functools import lru_cache
 from pathlib import Path
 
+from ..core.paths import BACKEND_DIR, RUNTIME_DIR
 from .corpus import parse_manual, validate_name
 
-MANUALS = Path(__file__).resolve().parents[2] / "data" / "manuals"
-ROOT = Path(os.getenv("RAG_ROOT", Path(__file__).resolve().parents[3] / "runtime" / "rag"))
+MANUALS = BACKEND_DIR / "data" / "manuals"
+ROOT = Path(os.getenv("RAG_ROOT", RUNTIME_DIR / "rag"))
 MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 BUILD_LOCK = threading.Lock()
 

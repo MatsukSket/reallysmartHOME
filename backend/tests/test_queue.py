@@ -7,8 +7,8 @@
 import threading
 import time as system_time
 
-from app.clock import RealClock
-from app.domain import Command
+from app.core.clock import RealClock
+from app.core.domain import Command
 from app.solver import Solver
 from app.storage.memory import MemoryStorage
 from tests.conftest import load_house

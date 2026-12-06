@@ -1,9 +1,8 @@
 """Сборка решателя из настроек.
 
 Заглушка или настоящий компонент выбираются переменными окружения.
-Пока реализованы заглушки хранилища и модели дома; часы в работе
-настоящие. Шина событий, журнал и канал живых обновлений собираются
-всегда: это внутренние части решателя, а не внешние компоненты.
+Поддерживаются хранилище в памяти или SQLite и локальная модель дома
+или подключение через шлюз.
 """
 
 import os
@@ -12,18 +11,19 @@ from typing import Any, Dict, Optional, TYPE_CHECKING
 
 import yaml
 
-from .bus import EventBus
-from .clock import RealClock
+from .core.bus import EventBus
+from .core.clock import RealClock
 from .home.stub import StubHomeModel
-from .hub import ClientHub
-from .journal import Journal
+from .core.hub import ClientHub
+from .core.paths import BACKEND_DIR
 from .solver import Solver
+from .solver.journal import Journal
 from .storage.memory import MemoryStorage
 
 if TYPE_CHECKING:  # pragma: no cover
     from .auth import AuthService
 
-HOUSE_PATH = Path(__file__).with_name("house.yaml")
+HOUSE_PATH = BACKEND_DIR / "data" / "house.yaml"
 
 
 def load_house(path: Optional[Path] = None) -> Dict[str, Any]:
@@ -43,7 +43,7 @@ def build_solver(config: Optional[Dict[str, str]] = None) -> Solver:
 
     storage_mode = settings.get("STORAGE", "memory")
     if storage_mode not in ("memory", "sqlite"):
-        raise ValueError("пока поддерживается только хранилище в памяти")
+        raise ValueError("хранилище должно быть memory или sqlite")
 
     home_mode = settings.get("HOME_MODEL", "stub")
     if home_mode not in ("stub", "egor"):

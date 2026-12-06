@@ -1,6 +1,6 @@
 """Проверки блокировки и определения противоречия."""
 
-from app.domain import Command
+from app.core.domain import Command
 
 
 def test_manual_command_sets_lock(rig):

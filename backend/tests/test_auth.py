@@ -17,7 +17,7 @@ from app.auth import (
     hash_password,
     verify_password,
 )
-from app.clock import FakeClock
+from app.core.clock import FakeClock
 
 
 @pytest.fixture

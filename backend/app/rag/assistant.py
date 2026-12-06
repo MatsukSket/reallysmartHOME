@@ -6,7 +6,7 @@ import os
 
 import httpx
 
-from ..schemas.chat import ManualAnswer
+from .schema import ManualAnswer
 
 log = logging.getLogger(__name__)
 

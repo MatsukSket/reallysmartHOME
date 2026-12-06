@@ -18,7 +18,7 @@ unavailable  не принимает команды вообще.
 from datetime import datetime
 from typing import Any, Dict, List, Optional
 
-from ..domain import Command, Device, Event, is_sensor
+from ..core.domain import Command, Device, Event, is_sensor
 
 OUTDOOR_TEMPERATURE = 16.0
 BASE_HUMIDITY = 40.0

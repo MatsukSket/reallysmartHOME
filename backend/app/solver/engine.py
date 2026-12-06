@@ -16,10 +16,10 @@ from datetime import timedelta
 from typing import Any, Dict, List, Optional, Tuple
 
 from . import automation, commands, events
-from .. import bus
-from ..bus import EventBus
-from ..config import CONFIRM_TIMEOUT_S, STALE_AFTER_S, lock_ttl_for
-from ..domain import (
+from ..core import bus
+from ..core.bus import EventBus
+from ..core.config import CONFIRM_TIMEOUT_S, STALE_AFTER_S, lock_ttl_for
+from ..core.domain import (
     LOCKING_SOURCES,
     STATUS_DONE,
     Command,
@@ -32,7 +32,7 @@ from ..domain import (
     SchedulePair,
     Target,
 )
-from ..journal import Journal
+from .journal import Journal
 
 Message = Tuple[str, Any]
 

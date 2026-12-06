@@ -7,7 +7,7 @@
 
 from datetime import datetime, time
 
-from app.domain import Command, Event
+from app.core.domain import Command, Event
 
 
 def test_morning_scenario(rig):

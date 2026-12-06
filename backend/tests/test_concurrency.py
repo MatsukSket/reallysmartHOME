@@ -13,8 +13,8 @@ import threading
 import time as system_time
 from datetime import datetime, timedelta
 
-from app.clock import RealClock
-from app.domain import Command, Event
+from app.core.clock import RealClock
+from app.core.domain import Command, Event
 from app.solver import Solver
 from app.storage.memory import MemoryStorage
 from tests.conftest import load_house

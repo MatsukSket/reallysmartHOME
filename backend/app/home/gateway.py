@@ -2,10 +2,10 @@
 import os
 import uuid
 from datetime import datetime, timezone
-from pathlib import Path
 import json
 import httpx
-from ..domain import Device, Event
+from ..core.domain import Device, Event
+from ..core.paths import PROJECT_ROOT
 
 IDS = {123: "boiler", 124: "conditioner_living", 125: "leak_protection", 126: "sensor_leak_bathroom", 127: "light_spare", 128: "sensor_temperature_living"}
 NODES = ["Kitchen/Boiler", "Living/AC", "Bath/WaterValve", "Bath/LeakSensor", "Spare/Lamp", "Living/Thermometer"]
@@ -18,7 +18,7 @@ STATIC_TYPES = {123: "boiler", 124: "conditioner", 125: "leak_protection", 126: 
 FAULT_CODES = {
     DISCOVERY_TYPES[kind]: frozenset(codes)
     for kind, codes in json.loads(
-        (Path(__file__).resolve().parents[3] / "godot_sim/config/errors.json").read_text(encoding="utf-8")
+        (PROJECT_ROOT / "godot_sim/config/errors.json").read_text(encoding="utf-8")
     ).items()
 }
 
@@ -35,7 +35,7 @@ def discovered_device(ident, payload):
 
 
 def simulation_house(house):
-    registry = json.loads((Path(__file__).resolve().parents[3] / "iot_gateway/config/devices.json").read_text(encoding="utf8"))
+    registry = json.loads((PROJECT_ROOT / "iot_gateway/config/devices.json").read_text(encoding="utf8"))
     if {d["id"]: d["native"]["godot"] for d in registry["devices"]} != dict(zip(IDS, NODES)):
         raise ValueError("Каталог шлюза не соответствует отображению симуляции")
     ac = next(d.copy() for d in house["devices"] if d["type"] == "conditioner")

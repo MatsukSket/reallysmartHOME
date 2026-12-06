@@ -11,7 +11,8 @@ Backend ◄──POST events────  BackendForwarder ◄─ EventPipeline(
 ```
 
 ## Запуск с визуальной панелью (демо без Godot)
-Из корня проекта (там, где лежит `pytest.ini`), в **двух** терминалах:
+Из каталога `iot_gateway/`, в **двух** терминалах с установленными
+зависимостями из `../requirements/demo.txt`:
 ```bash
 # 1. шлюз + панель (в демо шлюз сам принимает свои события как «бэкенд»)
 DEMO_UI=1 BACKEND_EVENTS_URL=http://127.0.0.1:9000/api/gateway/events \
@@ -30,7 +31,8 @@ python tools/fake_godot.py
 Попробуйте `target_temp = 500` — шлюз ответит `rejected`; остановите эмулятор и отправьте команду — `unavailable`.
 
 При общем запуске `BACKEND_EVENTS_URL` указывает на FastAPI, сервисы используют общий `GATEWAY_TOKEN`, а панель показывает диагностику. Для автономной проверки без служебного токена на панели доступны формы команд.
-Тесты: `pytest` (из корня проекта).
+Проверки запускаются командой `python -m pytest` из `iot_gateway/`
+с зависимостями из `../requirements/check.txt`.
 
 ## Контракт с бэкендом
 * Шлюз → бэкенд: `POST BACKEND_EVENTS_URL`, тело `DeviceEvent`

@@ -1,6 +1,5 @@
 """Запуск локальной демонстрации: python demo.py [--godot PATH]."""
 import argparse
-import shutil
 import webbrowser
 import os
 import secrets
@@ -9,27 +8,18 @@ import sys
 import time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
-def build_ui():
-    dest=ROOT/"runtime"/"frontend"
-    shutil.copytree(ROOT/"frontend"/"public", dest, dirs_exist_ok=True)
-    return dest
 
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--godot",metavar="EXE")
-    parser.add_argument("--build-ui",action="store_true")
     parser.add_argument("--video",action="store_true",help="Открыть сайт рядом со сценой")
     args=parser.parse_args()
-    ui=build_ui()
     if args.godot=="godot" and os.name=="nt":
         packages=Path(os.getenv("LOCALAPPDATA","."))/"Microsoft/WinGet/Packages"
         exe=next(packages.glob("GodotEngine.GodotEngine_*/*win64.exe"),None)
         if exe: args.godot=str(exe)
-    if args.build_ui:
-        print(ui)
-        return
     env=dict(os.environ,HOME_MODEL="egor",STORAGE="sqlite",GATEWAY_ADAPTER="godot",GODOT_HOST="127.0.0.1",
-             GATEWAY_TOKEN=secrets.token_urlsafe(32),DEMO_UI="1",PYTHONUTF8="1",FRONTEND_DIR=str(ui),
+             GATEWAY_TOKEN=secrets.token_urlsafe(32),DEMO_UI="1",PYTHONUTF8="1",
              GODOT_PORT="8765",REGISTRY_PATH=str(ROOT/"iot_gateway/config/devices.json"),
              GATEWAY_URL="http://127.0.0.1:9000",BACKEND_EVENTS_URL="http://127.0.0.1:8000/api/gateway/events")
     jobs=[]

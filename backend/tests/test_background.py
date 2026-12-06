@@ -8,9 +8,9 @@
 import time as system_time
 from datetime import datetime, time
 
-from app.background import BackgroundWorker
-from app.clock import FakeClock
-from app.domain import Command, Event
+from app.solver.background import BackgroundWorker
+from app.core.clock import FakeClock
+from app.core.domain import Command, Event
 from app.home.stub import StubHomeModel
 from app.solver import Solver
 from app.storage.memory import MemoryStorage
@@ -132,7 +132,7 @@ def test_worker_survives_step_error():
 
 def test_worker_works_on_real_thread():
     """С настоящими часами цикл сам срабатывает через свой интервал."""
-    from app.clock import RealClock
+    from app.core.clock import RealClock
 
     storage = MemoryStorage(load_house())
     model = StubHomeModel(storage.devices(), clock=RealClock())

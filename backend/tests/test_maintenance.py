@@ -1,6 +1,6 @@
 """Проверки поддержания целевого значения."""
 
-from app.domain import Event
+from app.core.domain import Event
 from app.solver.automation import choose_operation
 
 

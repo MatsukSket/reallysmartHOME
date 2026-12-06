@@ -7,8 +7,8 @@
 
 import pytest
 
-from app import bus
-from app.bus import EventBus
+from app.core import bus
+from app.core.bus import EventBus
 
 
 def test_subscriber_receives_event():
@@ -103,7 +103,7 @@ def test_reading_reaches_automation_through_bus(rig):
     """Показание датчика доходит до автоматизации через шину."""
     rig.solver.set_target("bedroom", "temperature", 25.0, "heater_bedroom")
     rig.model.emit(
-        __import__("app.domain", fromlist=["Event"]).Event(
+        __import__("app.core.domain", fromlist=["Event"]).Event(
             device_id="sensor_temperature_bedroom", kind="reading", value=18.0
         )
     )
@@ -121,7 +121,7 @@ def test_new_subscriber_sees_state_change(rig):
     )
 
     rig.solver.execute(
-        __import__("app.domain", fromlist=["Command"]).Command(
+        __import__("app.core.domain", fromlist=["Command"]).Command(
             device_id="light_kitchen", operation="turn_on"
         )
     )

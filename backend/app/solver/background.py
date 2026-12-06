@@ -19,7 +19,7 @@
 import threading
 from typing import Any
 
-from .config import WORKER_INTERVAL_S
+from ..core.config import WORKER_INTERVAL_S
 
 
 class BackgroundWorker:

@@ -4,9 +4,9 @@ from uuid import uuid4
 from fastapi import Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
-from .auth import ROLE_ADMIN
-from .bus import CATALOG_CHANGED
-from .domain import Room
+from ..auth import ROLE_ADMIN
+from ..core.bus import CATALOG_CHANGED
+from ..core.domain import Room
 
 
 class RoomRequest(BaseModel):

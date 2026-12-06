@@ -14,8 +14,8 @@
 
 from typing import TYPE_CHECKING, Any, Dict, Optional, Union
 
-from ..config import STALE_AFTER_S, VACUUM_MIN_CHARGE
-from ..domain import (
+from ..core.config import STALE_AFTER_S, VACUUM_MIN_CHARGE
+from ..core.domain import (
     SOURCE_SCHEDULE,
     SOURCE_TARGET,
     STATUS_NOT_REQUIRED,

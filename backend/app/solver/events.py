@@ -12,8 +12,8 @@
 
 from typing import TYPE_CHECKING, Any, Dict, List, Tuple
 
-from .. import bus
-from ..domain import (
+from ..core import bus
+from ..core.domain import (
     DEVICE_TYPES,
     SENSOR_RANGES,
     STATUS_DONE,
@@ -301,7 +301,7 @@ def confirm_pending(
         if hasattr(solver.model, 'dispatch') and solver.gateway_acks.get(model_id) is not True:
             solver.gateway_acks[model_id] = event
             continue
-        from ..domain import CommandResult
+        from ..core.domain import CommandResult
 
         result = CommandResult(
             STATUS_DONE,

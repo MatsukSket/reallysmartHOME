@@ -10,7 +10,7 @@ from fastapi import Depends, HTTPException
 from pydantic import BaseModel, Field
 
 from ..auth import ROLE_ADMIN
-from ..domain import Command, CommandResult
+from ..core.domain import Command, CommandResult
 from ..solver.commands import prepare as check_command
 from ..rag.assistant import Ollama
 from ..rag.indexer import create_index, passages

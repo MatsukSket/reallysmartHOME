@@ -1,6 +1,6 @@
 """Проверки алгоритма проверки и выполнения команды."""
 
-from app.domain import Command
+from app.core.domain import Command
 
 
 def test_manual_command_is_done_rig(rig):
@@ -146,7 +146,7 @@ def test_automatic_command_does_not_wait(make_rig):
     rig = make_rig(mode="silence")
     rig.solver.set_target("bedroom", "temperature", 25.0, "heater_bedroom")
     rig.solver.accept_event(
-        __import__("app.domain", fromlist=["Event"]).Event(
+        __import__("app.core.domain", fromlist=["Event"]).Event(
             device_id="sensor_temperature_bedroom", kind="reading", value=18.0
         )
     )

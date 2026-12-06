@@ -15,7 +15,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from app.bootstrap import load_house  # noqa: E402
-from app.clock import FakeClock  # noqa: E402
+from app.core.clock import FakeClock  # noqa: E402
 from app.home.stub import StubHomeModel  # noqa: E402
 from app.solver import Solver  # noqa: E402
 from app.storage.memory import MemoryStorage  # noqa: E402

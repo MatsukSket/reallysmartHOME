@@ -10,7 +10,7 @@ from dataclasses import replace
 from datetime import datetime
 from typing import Any, Dict, List, Optional
 
-from ..domain import Device, Room, Target
+from ..core.domain import Device, Room, Target
 
 
 class StorageUnavailable(RuntimeError):

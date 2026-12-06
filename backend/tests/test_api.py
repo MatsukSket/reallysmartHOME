@@ -12,7 +12,7 @@ from fastapi.testclient import TestClient
 
 from app.api import create_app
 from app.auth import AuthService
-from app.clock import FakeClock
+from app.core.clock import FakeClock
 from app.home.stub import StubHomeModel
 from app.solver import Solver
 from app.storage.memory import MemoryStorage

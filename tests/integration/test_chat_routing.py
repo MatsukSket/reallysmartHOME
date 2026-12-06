@@ -7,7 +7,7 @@ import pytest
 
 from test_storage_chat import local
 
-from app.domain import CommandResult, Device
+from app.core.domain import CommandResult, Device
 from app.rag import retriever
 from app.chat.service import Chat
 

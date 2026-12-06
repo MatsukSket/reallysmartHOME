@@ -18,13 +18,13 @@
 from datetime import datetime, time, timedelta
 from typing import TYPE_CHECKING, Any, Dict, List, Optional
 
-from ..config import (
+from ..core.config import (
     SCHEDULE_LEAD_S,
     SCHEDULE_TOLERANCE_S,
     STALE_AFTER_S,
     delta_for,
 )
-from ..domain import (
+from ..core.domain import (
     SCHEDULE_COMMAND,
     SCHEDULE_TARGET,
     SOURCE_SCHEDULE,
@@ -502,7 +502,7 @@ def run_schedules(solver: "Solver") -> int:
 
 def execute_moment(solver: "Solver", moment: ScheduleMoment) -> Any:
     """Выполняет действие одного момента расписания."""
-    from .. import bus
+    from ..core import bus
 
     if moment.kind == SCHEDULE_COMMAND:
         result = solver.execute(
@@ -545,7 +545,7 @@ def execute_moment(solver: "Solver", moment: ScheduleMoment) -> Any:
 
 def apply_target_moment(solver: "Solver", moment: ScheduleMoment) -> Any:
     """Применяет момент расписания целевого значения."""
-    from .. import bus
+    from ..core import bus
 
     target = find_target(solver, moment.room_id, moment.parameter)
     if target is None:

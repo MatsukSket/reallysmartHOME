@@ -2,7 +2,7 @@
 
 from datetime import time
 
-from app.domain import Command, Event
+from app.core.domain import Command, Event
 
 
 def test_open_water_rejected_while_leak(make_rig):
